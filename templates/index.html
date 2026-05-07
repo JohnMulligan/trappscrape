@@ -1,0 +1,27 @@
+<html>
+<head>
+
+</head>
+<body>
+
+<table>
+	{% for assignment in resp.results %}
+	<tr>
+		<td>
+			<img src="{{assignment.iiif_preview_url}}">
+		</td>
+		<td>
+			{{assignment.text_content|safe}}
+		</td>
+		<td>
+			{{assignment.completed_at}}<br/>{{assignment.assignees}}
+		</td>
+	</tr>
+	{% endfor %}
+</table>
+<center>
+
+{% if resp.pages.prev is not none %}<a href="/{{resp.pages.prev}}">{{resp.pages.prev}}</a>&nbsp;&nbsp;&nbsp;&nbsp;{% endif %}{{resp.pages.this}}{% if resp.pages.next is not none %}&nbsp;&nbsp;&nbsp;&nbsp;<a href="/{{resp.pages.next}}">{{resp.pages.next}}</a>{% endif %}
+</center>
+</body>
+</html>
