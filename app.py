@@ -13,7 +13,6 @@ app = Flask(__name__)
 def get_page(page):
 	
 	recently_completed_assignments_page=get_recently_completed_assignments_page(page=page)
-	
 	next_uri=recently_completed_assignments_page['next']
 	prev_uri=recently_completed_assignments_page['previous']
 	

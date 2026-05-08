@@ -86,7 +86,7 @@ def get_annotations(image_id):
 	url=f'http://192.168.1.109:8010/api/annotations/?image={image_id}'
 	resp=basic_requests(url)
 	if resp is not None:
-		text_content=' \n'.join([annotation['text_content'] for annotation in resp['results']])
+		text_content=' \n'.join([annotation['text_content'] for annotation in resp])
 		annotation_count=len(resp)
 		return text_content,annotation_count
 	else:
